@@ -22,7 +22,7 @@
 		<meta property="og:description" content="Let’s write our own container in C, from scratch">
 		<meta property="og:image" content="https://ibug.io/image/og.jpg">
 		<meta property="article:published_time" content="2021-01-31T00:00:00+00:00">
-		<meta property="article:modified_time" content="2022-05-01T15:21:23+00:00">
+		<meta property="article:modified_time" content="2026-12-31T16:51:55+00:00">
 		<link rel="canonical" href="https://ibug.io/blog/2021/01/linux-container-explained/">
 		<meta name="google-site-verification" content="5_jn7a-vZslUtLJO-BkY-cPDGgah5JP49RGgeOBmYSk" />
 		<!-- end _includes/seo.html -->
@@ -32,7 +32,7 @@
 			document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
 		</script>
 		<!-- For all browsers -->
-		<link rel="stylesheet" href="/assets/css/main.css?v=183447b">
+		<link rel="stylesheet" href="/assets/css/main.css?v=d4937eb">
 		<link rel="stylesheet" href="https://static.ibugone.com/fontawesome/6/css/all.min.css" media="none" onload="if(media!='all')media='all'">
 		<link rel="shortcut icon" type="image/png" href="/assets/favicon.png">
 		<meta name="theme-color" content="#EDEDED">
@@ -192,9 +192,9 @@
 				</div>
 				<article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
 					<meta itemprop="headline" content="A Deep Dive into Containers">
-					<meta itemprop="description" content="Since years ago, containers have been a hot topic everywhere. There are many container softwares like Docker, Linux Containers and Singularity. It’s hard to say one understand what containers are without diving into all the gory details of them, so I decided to go on this exploration myself.">
+					<meta itemprop="description" content="Since years ago, containers have been a hot topic everywhere. There are many container tools like Docker, Linux Containers and Singularity. It’s hard to say one understands what containers are without diving into all the gory details of them, so I decided to go on this exploration myself.">
 					<meta itemprop="datePublished" content="2021-01-31T00:00:00+00:00">
-					<meta itemprop="dateModified" content="2022-05-01T15:21:23+00:00">
+					<meta itemprop="dateModified" content="2026-12-31T16:51:55+00:00">
 					<div class="page__inner-wrap">
 						<section class="page__content e-content" itemprop="text">
 							<aside class="sidebar__right sticky">
@@ -246,7 +246,7 @@
 									</ul>
 								</nav>
 							</aside>
-							<p>Since years ago, containers have been a hot topic everywhere. There are many container softwares like <a href="https://www.docker.com/">Docker</a>, <a href="https://linuxcontainers.org/">Linux Containers</a> and <a href="https://sylabs.io/singularity/">Singularity</a>. It’s hard to say one <em>understand</em> what containers are without diving into all the gory details of them, so I decided to go on this exploration myself.</p>
+							<p>Since years ago, containers have been a hot topic everywhere. There are many container tools like <a href="https://www.docker.com/">Docker</a>, <a href="https://linuxcontainers.org/">Linux Containers</a> and <a href="https://sylabs.io/singularity/">Singularity</a>. It’s hard to say one <em>understands</em> what containers are without diving into all the gory details of them, so I decided to go on this exploration myself.</p>
 							<p>The actual motivation was (quite) a bit different, though, as I was a TA of <em>Operating Systems (H)</em> in Spring 2020, and I wanted to bring a wave of innovation into the course labs, so I worked this out very early.</p>
 							<p>The contents in this article are listed in the Table of Contents <span class="wide-only">on the right</span><span class="nonwide-only">at the top of this page</span>. My implementation in my GitHub repository and the original lab documents (which is also written primarily by me, in Chinese) are linked right above.</p>
 							<p>My test environment is Ubuntu 18.04 LTS (Kernel 5.3, HWE 18.04). In case of any difference, you can consult Google for details.</p>
@@ -274,7 +274,7 @@
 								</div>
 							</div>
 							<h3 id="chroot">Playing with chroot</h3>
-							<p><a href="https://wiki.debian.org/chroot">chroot</a> is an old way to limit the directory tree a process (and its subprocesses) can see to a specific subtree. Under normal circumstances, processes cannot see anything outsite the chroot’d directory. This is called a <em>chroot jail</em>. Understanding the concepts of chroot is an important first step to understanding containers, though a typical container does <em>not</em> use chroot (more on this below).</p>
+							<p><a href="https://wiki.debian.org/chroot">chroot</a> is an old way to limit the directory tree a process (and its subprocesses) can see to a specific subtree. Under normal circumstances, processes cannot see anything outside the chroot’d directory. This is called a <em>chroot jail</em>. Understanding the concepts of chroot is an important first step to understanding containers, though a typical container does <em>not</em> use chroot (more on this below).</p>
 							<p>Using chroot is very easy:</p>
 							<div class="language-shell highlighter-rouge">
 								<div class="highlight">
@@ -294,7 +294,7 @@ mount
 								</div>
 							</div>
 							<h3 id="systemd-nspawn">Playing with systemd-nspawn</h3>
-							<p>As you can see, chroot lacks too many security constaints. <a href="https://wiki.debian.org/nspawn">Systemd-nspawn</a>, on the other hand, is a <em>complete</em> container implementation and is thus secure against random programs.</p>
+							<p>As you can see, chroot lacks too many security constraints. <a href="https://wiki.debian.org/nspawn">Systemd-nspawn</a>, on the other hand, is a <em>complete</em> container implementation and is thus secure against random programs.</p>
 							<p>Using systemd-nspawn is equally easy:</p>
 							<div class="language-shell highlighter-rouge">
 								<div class="highlight">
@@ -364,7 +364,7 @@ systemd-nspawn
 								<li><strong>IPC namespace</strong> isolates traditional System V-style IPC methods. First appeared in 2006, Linux 2.6.19.</li>
 								<li><strong>PID namespace</strong> provides a separate set of process IDs so that a process may look different inside. This is important for certain programs to function properly, most notably the init process, which must be PID 1. First appeared in 2008, Linux 2.6.24.</li>
 								<li><strong>Networking namespace</strong> provides a full set of network stack. Suitable for creating isolated network environments for containers. First appeared in 2009, Linux 2.6.29.</li>
-								<li><strong>User namespace</strong> allows mapping UIDs / GIDs from containers to hosts, so that unpriviledged users can perform certain tasks that normally require the superuser privilege, without actually elevating themselves or posing risks to the host. First appeared in 2013, Linux 3.8.</li>
+								<li><strong>User namespace</strong> allows mapping UIDs / GIDs from containers to hosts, so that unprivileged users can perform certain tasks that normally require the superuser privilege, without actually elevating themselves or posing risks to the host. First appeared in 2013, Linux 3.8.</li>
 								<li><strong>Cgroup namespace</strong> provides isolated cgroup hierarchies so containers can safely utilize cgroup functionalities without affecting the host. First appeared in 2016, Linux 4.6.</li>
 								<li><strong>Time namespace</strong> allows different processes to “see” different system times. First appeared in 2020, Linux 5.6.</li>
 							</ul>
@@ -774,7 +774,7 @@ cgroup.procs           pid.current        pid.max
 							</div>
 							<p>Everything looks similar to what we’ve just done, but there’s one different thing: There’s no mount flag for <code class="language-plaintext highlighter-rouge">pids</code>.</p>
 							<p>Recalling <a href="#mount-data-parameter">we skipped the last parameter of <code class="language-plaintext highlighter-rouge">mount</code></a>, now it’s time to pick it back up. Fortunately, it isn’t too complicated. For our use case, we can just pass the string <code class="language-plaintext highlighter-rouge">"pids"</code> to that parameter, and we swap the string for another to mount another cgroup controller. You can read the man page for <a href="https://man7.org/linux/man-pages/man7/cgroups.7.html"><code class="language-plaintext highlighter-rouge">cgroups(7)</code></a> about this, look for <em>Mounting v1 controllers</em>.</p>
-							<p>To mimic the monut points on our host system, we additionally mount a tmpfs at <code class="language-plaintext highlighter-rouge">/sys/fs/cgroup</code>, and remount this mountpoint as read-only after adding the controllers. The final result looks like this:</p>
+							<p>To mimic the mount points on our host system, we additionally mount a tmpfs at <code class="language-plaintext highlighter-rouge">/sys/fs/cgroup</code>, and remount this mountpoint as read-only after adding the controllers. The final result looks like this:</p>
 							<div class="language-c highlighter-rouge">
 								<div class="highlight">
 									<pre class="highlight"><code><span class="kt">void</span> <span class="nf">mount_cgroup</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span> <span class="p">{</span>
@@ -857,7 +857,7 @@ cgroup.procs           pid.current        pid.max
 							<h2 id="conclusion">Conclusion</h2>
 							<p>Now here, at this point, we’ve gone through all technologies required for a functional and secure Linux container, although our “container” isn’t necessarily functional and secure. It’s going to be hard work examining and patching all the loopholes for the best security, if you’d like, but the fundamentals have been covered already so there won’t be anything new.</p>
 							<p>There are two namespaces we’ve skipped in the beginning (three if you count <code class="language-plaintext highlighter-rouge">CLONE_NEWTIME</code>). They are slightly more complicated to set up and isn’t necessary for a container, as Docker doesn’t use User Namespaces and systemd-nspawn doesn’t use Network Namespaces by default.</p>
-							<p>There are also more to consider if you want multiple containers to run simultaneously. One notable thing is that each should have a separete cgroup subtree. Avoiding mount point conflict in race conditions is another thing to take into account.</p>
+							<p>There are also more to consider if you want multiple containers to run simultaneously. One notable thing is that each should have a separate cgroup subtree. Avoiding mount point conflict in race conditions is another thing to take into account.</p>
 							<p>Should you want a ready-to-use example to play with, here’s the complete code that I wrote, with some bells and whistles added: <a href="https://github.com/iBug/iSpawn"><i class="fab fa-github"></i> iBug/iSpawn</a>. Keep in mind that it’s wrote for Ubuntu 18.04 and things could have been changed drastically, so it may not work in your system.</p>
 							<h3 id="further-reading">Further reading</h3>
 							<ul>
@@ -887,7 +887,7 @@ cgroup.procs           pid.current        pid.max
 									<a href="/category/tech" class="page__taxonomy-item p-category" rel="tag">tech</a>
 								</span>
 							</p>
-							<p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-updated" datetime="2022-05-01">May 1, 2022</time></p>
+							<p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-updated" datetime="2026-12-31">Dec 31, 2026</time></p>
 						</footer>
 						<section class="page__share">
 							<h4 class="page__share-title">Share on</h4>
@@ -952,7 +952,7 @@ cgroup.procs           pid.current        pid.max
 										<a href="/blog/2022/05/programming-24-game/" rel="permalink">Taking the 24 puzzle game to the next level
 										</a>
 									</h2>
-									<p class="archive__item-excerpt" itemprop="description">The 24 game is a classic math game where players try to arrange 4 integers into 24 using basic arithmetics (addition, subtraction, multiplication and division). Thanks to its popularity, it’s now a...</p>
+									<p class="archive__item-excerpt" itemprop="description">The 24 game is a classic math game where players try to arrange 4 integers into 24 using basic arithmetic (addition, subtraction, multiplication and division). Thanks to its popularity, it’s now al...</p>
 									<p class="page__meta">
 										<span class="page__meta-date">
 											<i class="far fa-fw fa-calendar-alt" aria-hidden="true"></i>
@@ -1044,7 +1044,7 @@ cgroup.procs           pid.current        pid.max
 					<p>Except when otherwise noted, content on this site is licensed under the <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0 License</a>.</p>
 					<p><a href="/privacy-policy">Privacy Policy</a> | <a href="/sitemap.xml">Sitemap (XML)</a></p>
 					<p>
-						Site version <a href="/status" class="version-text">G-986</a>
+						Site version <a href="/status" class="version-text">G-987</a>
 					</p>
 				</div>
 			</footer>

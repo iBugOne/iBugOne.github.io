@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://ibug.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://ibug.io/" rel="alternate" type="text/html" /><updated>2026-12-31T02:22:44+00:00</updated><id>https://ibug.io/feed.xml</id><title type="html">iBug</title><subtitle>The little personal site for iBug</subtitle><author><name>iBug</name></author><entry><title type="html">“Feel free to send a PR” — Refined GitHub closed mine and blocked me</title><link href="https://ibug.io/blog/2026/12/refined-github-very-welcome/" rel="alternate" type="text/html" title="“Feel free to send a PR” — Refined GitHub closed mine and blocked me" /><published>2026-12-31T00:00:00+00:00</published><updated>2026-12-31T10:21:24+00:00</updated><id>https://ibug.io/blog/2026/12/refined-github-very-welcome</id><content type="html" xml:base="https://ibug.io/blog/2026/12/refined-github-very-welcome/"><![CDATA[<p>Today I saw the best open-source maintenance practice I’ve seen in a decade — too good to miss.
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://ibug.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://ibug.io/" rel="alternate" type="text/html" /><updated>2026-12-31T08:52:29+00:00</updated><id>https://ibug.io/feed.xml</id><title type="html">iBug</title><subtitle>The little personal site for iBug</subtitle><author><name>iBug</name></author><entry><title type="html">“Feel free to send a PR” — Refined GitHub closed mine and blocked me</title><link href="https://ibug.io/blog/2026/12/refined-github-very-welcome/" rel="alternate" type="text/html" title="“Feel free to send a PR” — Refined GitHub closed mine and blocked me" /><published>2026-12-31T00:00:00+00:00</published><updated>2026-12-31T10:21:24+00:00</updated><id>https://ibug.io/blog/2026/12/refined-github-very-welcome</id><content type="html" xml:base="https://ibug.io/blog/2026/12/refined-github-very-welcome/"><![CDATA[<p>Today I saw the best open-source maintenance practice I’ve seen in a decade — too good to miss.
 				<!-- I'd call it **3A-practice: Arrogance, Authoritarianism and Absolutism**. --></p>
 			<p>It happened on <a href="https://github.com/refined-github/refined-github">Refined GitHub</a>, a browser extension that tweaks GitHub’s interface.</p>
 			<p>While browsing the <a href="https://github.com/openzfs/zfs/blob/6a25950e72962f9e8def71504c4a43a13baa87d0/module/os/linux/zfs/zpl_file.c#L1230">OpenZFS source code</a>, I noticed that turning on the feature <code class="language-plaintext highlighter-rouge">show-whitespace</code> broke the code alignment.</p>
@@ -92,7 +92,7 @@
 			<p>(<em>No more activity, issue deleted on December 30.</em>)</p>
 			<h2 id="appendix-ii---the-pull-request-10525">Appendix II - The pull request 10525</h2>
 			<p><img src="https://image.ibugone.com/github/refined-github/10525.jpg" alt="" /></p>
-			]]></content><author><name>iBug</name></author><category term="open-source" /><summary type="html"><![CDATA[Today I saw the best open-source maintenance practice I’ve seen in a decade — too good to miss.]]></summary></entry><entry><title type="html">Homebrew for Everyone: Easy FUSE trick for multi-user Homebrew on Linux setup</title><link href="https://ibug.io/blog/2026/05/homebrew-for-everyone/" rel="alternate" type="text/html" title="Homebrew for Everyone: Easy FUSE trick for multi-user Homebrew on Linux setup" /><published>2026-05-09T00:00:00+00:00</published><updated>2026-05-09T19:56:26+00:00</updated><id>https://ibug.io/blog/2026/05/homebrew-for-everyone</id><content type="html" xml:base="https://ibug.io/blog/2026/05/homebrew-for-everyone/"><![CDATA[<p>If you have tried looking for a multi-user Homebrew setup, chances are, <a href="https://www.codejam.info/2021/11/homebrew-multi-user.html">this article</a> from CodeJam is among your top Google results and you have read it many a time.
+			]]></content><author><name>iBug</name></author><category term="open-source" /><summary type="html"><![CDATA[Today I saw the best open-source maintenance practice I’ve seen in a decade — too good to miss.]]></summary></entry><entry><title type="html">Homebrew for Everyone: Easy FUSE trick for multi-user Homebrew on Linux setup</title><link href="https://ibug.io/blog/2026/05/homebrew-for-everyone/" rel="alternate" type="text/html" title="Homebrew for Everyone: Easy FUSE trick for multi-user Homebrew on Linux setup" /><published>2026-05-09T00:00:00+00:00</published><updated>2026-12-31T16:51:55+00:00</updated><id>https://ibug.io/blog/2026/05/homebrew-for-everyone</id><content type="html" xml:base="https://ibug.io/blog/2026/05/homebrew-for-everyone/"><![CDATA[<p>If you have tried looking for a multi-user Homebrew setup, chances are, <a href="https://www.codejam.info/2021/11/homebrew-multi-user.html">this article</a> from CodeJam is among your top Google results and you have read it many a time.
 			It shared experiences of using a shared Homebrew setup and discussed three ways to make it work.
 			Namely,</p>
 		<ol>
@@ -117,7 +117,7 @@
 			However, it may not always be the case, like on lab servers or shared workstations.</p>
 		<p>Is there a better way to allow every users install and manage their own Homebrew separately?</p>
 		<h2 id="idea">The idea</h2>
-		<p>To make things easier, I’ll focus on Homebew on Linux as I work exclusively with Linux.</p>
+		<p>To make things easier, I’ll focus on Homebrew on Linux as I work exclusively with Linux.</p>
 		<p>Since there’s only one default prefix at <code class="language-plaintext highlighter-rouge">/home/linuxbrew/.linuxbrew</code> and its content is all stored with owner and group being the user who installed it, what if Homebrew can be installed in the user’s home directory and visible from the default prefix?</p>
 		<p>The first thing that came to my mind is <code class="language-plaintext highlighter-rouge">CLONE_NEWNS</code>, so that I can bind-mount the actual installation onto Homebrew’s prefix in each user’s own namespace.
 			To make things usable, this has to be implemented through systemd-logind so the mount namespace is applied on user login, possibly onto user service manager (i.e. <code class="language-plaintext highlighter-rouge">user@.service</code>).</p>
@@ -296,7 +296,7 @@ Installed 1 package <span class="k">in </span>45ms
 	</div>
 	<p>Now whenever I need another package inside my “home environment”, I simply edit <code class="language-plaintext highlighter-rouge">pyproject.toml</code> here and run <code class="language-plaintext highlighter-rouge">make</code>.
 		<code class="language-plaintext highlighter-rouge">uv</code> will ensure a consistent and sane package state, and I’ll never worry about <code class="language-plaintext highlighter-rouge">pip</code> again.</p>
-	]]></content><author><name>iBug</name></author><category term="python" /><summary type="html"><![CDATA[Since Python 3.12 (which enforces PEP 668) shipped with Ubuntu 24.04, like many others, I found my usual habit of installing PyPI packages to my user site directory (~/.local) no longer working due to the externally-managed-environment restriction.]]></summary></entry><entry><title type="html">BanD Width! It’s MyBOND!!</title><link href="https://ibug.io/blog/2026/02/bonding-iperf3/" rel="alternate" type="text/html" title="BanD Width! It’s MyBOND!!" /><published>2026-02-16T00:00:00+00:00</published><updated>2026-02-24T11:27:10+00:00</updated><id>https://ibug.io/blog/2026/02/bonding-iperf3</id><content type="html" xml:base="https://ibug.io/blog/2026/02/bonding-iperf3/"><![CDATA[<p>My workstation in my univerity lab has consistently generated some 600&nbsp;TiB of annual upload across two PT sites. After an upgrade to the room a few months back, it received the most wanted upgrade for years: A second 1 Gbps line to the campus network. I immediately made the two NICs into one bonded 2 Gbps interface, and it has shined for many times with multiple popular torrents.</p>
+	]]></content><author><name>iBug</name></author><category term="python" /><summary type="html"><![CDATA[Since Python 3.12 (which enforces PEP 668) shipped with Ubuntu 24.04, like many others, I found my usual habit of installing PyPI packages to my user site directory (~/.local) no longer working due to the externally-managed-environment restriction.]]></summary></entry><entry><title type="html">BanD Width! It’s MyBOND!!</title><link href="https://ibug.io/blog/2026/02/bonding-iperf3/" rel="alternate" type="text/html" title="BanD Width! It’s MyBOND!!" /><published>2026-02-16T00:00:00+00:00</published><updated>2026-12-31T16:51:55+00:00</updated><id>https://ibug.io/blog/2026/02/bonding-iperf3</id><content type="html" xml:base="https://ibug.io/blog/2026/02/bonding-iperf3/"><![CDATA[<p>My workstation in my university lab has consistently generated some 600&nbsp;TiB of annual upload across two PT sites. After an upgrade to the room a few months back, it received the most wanted upgrade for years: A second 1 Gbps line to the campus network. I immediately made the two NICs into one bonded 2 Gbps interface, and it has shined for many times with multiple popular torrents.</p>
 	<p>Inspired by my friend <a href="https://blog.yfycloud.site/about/">@TheRainstorm</a> who managed to double his upload by load-balancing WireGuard over two lines from the same ISP (China Mobile), I figured I’d leverage this chance and make a better understanding though some more detailed experiments.</p>
 	<h2 id="setup">Setup</h2>
 	<h3 id="sender">Sender</h3>
@@ -564,7 +564,7 @@ Installed 1 package <span class="k">in </span>45ms
 		I’ve been running qBittorrent uploads under <code class="language-plaintext highlighter-rouge">balance-tlb</code> mode for months, and it’s been very stable because qBittorrent uploads torrent content over many connections.</p>
 	<p>If anyone wants a more reliable multi-NIC bonding setup, I’d definitely recommend getting a capable switch and doing bonding in <code class="language-plaintext highlighter-rouge">802.3ad</code> (LACP) mode.
 		But for a small homelab, <code class="language-plaintext highlighter-rouge">balance-rr</code> + BBR would probably suffice for optimizing single-stream transmission speed, at the cost of some overhead on bandwidth.</p>
-	]]></content><author><name>iBug</name></author><category term="linux" /><category term="networking" /><summary type="html"><![CDATA[My workstation in my univerity lab has consistently generated some 600&nbsp;TiB of annual upload across two PT sites. After an upgrade to the room a few months back, it received the most wanted upgrade for years: A second 1 Gbps line to the campus network. I immediately made the two NICs into one bonded 2 Gbps interface, and it has shined for many times with multiple popular torrents.]]></summary></entry><entry><title type="html">Manually resize Guild Chest in Palworld 0.6</title><link href="https://ibug.io/blog/2025/07/palworld-0.6-resize-guild-chest/" rel="alternate" type="text/html" title="Manually resize Guild Chest in Palworld 0.6" /><published>2025-07-28T00:00:00+00:00</published><updated>2025-07-28T14:02:46+00:00</updated><id>https://ibug.io/blog/2025/07/palworld-0.6-resize-guild-chest</id><content type="html" xml:base="https://ibug.io/blog/2025/07/palworld-0.6-resize-guild-chest/"><![CDATA[<p>The Guild Chest, first introduced in Feybreak Update, easily became the best way to move items between bases.
+	]]></content><author><name>iBug</name></author><category term="linux" /><category term="networking" /><summary type="html"><![CDATA[My workstation in my university lab has consistently generated some 600&nbsp;TiB of annual upload across two PT sites. After an upgrade to the room a few months back, it received the most wanted upgrade for years: A second 1 Gbps line to the campus network. I immediately made the two NICs into one bonded 2 Gbps interface, and it has shined for many times with multiple popular torrents.]]></summary></entry><entry><title type="html">Manually resize Guild Chest in Palworld 0.6</title><link href="https://ibug.io/blog/2025/07/palworld-0.6-resize-guild-chest/" rel="alternate" type="text/html" title="Manually resize Guild Chest in Palworld 0.6" /><published>2025-07-28T00:00:00+00:00</published><updated>2025-07-28T14:02:46+00:00</updated><id>https://ibug.io/blog/2025/07/palworld-0.6-resize-guild-chest</id><content type="html" xml:base="https://ibug.io/blog/2025/07/palworld-0.6-resize-guild-chest/"><![CDATA[<p>The Guild Chest, first introduced in Feybreak Update, easily became the best way to move items between bases.
 		However, it only has 54 slots and is nowhere near enough for all the items you want to store.
 		For those who want to increase the size of the Guild Chest, especially in single player worlds, there’s a tutorial on how to do it manually:
 		<a href="https://www.nexusmods.com/palworld/mods/2419">Guild chest resizer after solo play started (Manual)</a>.</p>
@@ -714,7 +714,7 @@ lib/windows/ooz.pyd
 		</div>
 	</div>
 	<p>Of course, how to utilize these files is left as an exercise for the readers.</p>
-	]]></content><author><name>iBug</name></author><category term="games" /><category term="palworld" /><summary type="html"><![CDATA[The Guild Chest, first introduced in Feybreak Update, easily became the best way to move items between bases. However, it only has 54 slots and is nowhere near enough for all the items you want to store. For those who want to increase the size of the Guild Chest, especially in single player worlds, there’s a tutorial on how to do it manually: Guild chest resizer after solo play started (Manual).]]></summary></entry><entry><title type="html">A trip to Japan</title><link href="https://ibug.io/blog/2025/07/japan-june-2025/" rel="alternate" type="text/html" title="A trip to Japan" /><published>2025-07-23T00:00:00+00:00</published><updated>2025-07-23T00:59:25+00:00</updated><id>https://ibug.io/blog/2025/07/japan-june-2025</id><content type="html" xml:base="https://ibug.io/blog/2025/07/japan-june-2025/"><![CDATA[<p>As a more meaningful way to celebrate our graduation as Master students and spend this last truly free time in a long while, I joined my friends on a trip to Japan.</p>
+	]]></content><author><name>iBug</name></author><category term="games" /><category term="palworld" /><summary type="html"><![CDATA[The Guild Chest, first introduced in Feybreak Update, easily became the best way to move items between bases. However, it only has 54 slots and is nowhere near enough for all the items you want to store. For those who want to increase the size of the Guild Chest, especially in single player worlds, there’s a tutorial on how to do it manually: Guild chest resizer after solo play started (Manual).]]></summary></entry><entry><title type="html">A trip to Japan</title><link href="https://ibug.io/blog/2025/07/japan-june-2025/" rel="alternate" type="text/html" title="A trip to Japan" /><published>2025-07-23T00:00:00+00:00</published><updated>2026-12-31T16:51:55+00:00</updated><id>https://ibug.io/blog/2025/07/japan-june-2025</id><content type="html" xml:base="https://ibug.io/blog/2025/07/japan-june-2025/"><![CDATA[<p>As a more meaningful way to celebrate our graduation as Master students and spend this last truly free time in a long while, I joined my friends on a trip to Japan.</p>
 	<h2 id="preparations">Preparations</h2>
 	<p>Kudos to my friends for planning the itinerary and discussing the details.
 		We planned to visit Tokyo, Kyoto, and Osaka, with a day trip to Nara.</p>
@@ -735,7 +735,7 @@ lib/windows/ooz.pyd
 				I personally wanted to return home directly after the trip, so I booked a separate flight from Osaka to Shenzhen (SZX) on the same day, skipping Shanghai.</p>
 		</li>
 		<li>
-			<p><strong>Accommodation</strong>: We booked hotels in Kyoto for our stay there, but opted for Airbnb in Tokyo and Osaka, as hotel prices in these cities were orbitantly high (partially accounting for Expo 2025).
+			<p><strong>Accommodation</strong>: We booked hotels in Kyoto for our stay there, but opted for Airbnb in Tokyo and Osaka, as hotel prices in these cities were exorbitantly high (partially accounting for Expo 2025).
 				For homestays, we chose places close to the city center and had good reviews, to ensure convenience and comfort.</p>
 		</li>
 		<li>
@@ -965,7 +965,7 @@ lib/windows/ooz.pyd
 			A vending machine for edible insects
 		</figcaption>
 	</figure>
-	<p>Inside the aquarium are hundreds of tanks at display, with a wide variety of marine life.
+	<p>Inside the aquarium are hundreds of tanks on display, with a wide variety of marine life.
 		I’m no expert in marine biology, so here are just some photos of the exhibits.</p>
 	<figure class="third ">
 		<a href="https://image.ibugone.com/jp-2025/IMG20250607150201.webp" title="Jellyfish lit up in blue">
@@ -1045,8 +1045,8 @@ lib/windows/ooz.pyd
 	<p>Adding to the superior quality and tasty flavor, this is definitely the <em>best</em> sushi I have ever had.</p>
 	<p>Following dinner, we went to Shibuya PARCO, a large shopping mall nearby, and enjoyed ourselves with various brand stores and a Pokémon Center.</p>
 	<figure class="third ">
-		<a href="https://image.ibugone.com/jp-2025/IMG20250608184514.webp" title="Equipments at display in Nintendo Tokyo store">
-			<img src="https://image.ibugone.com/jp-2025/IMG20250608184514.webp" alt="Equipments at display in Nintendo Tokyo store" loading="lazy" />
+		<a href="https://image.ibugone.com/jp-2025/IMG20250608184514.webp" title="Equipment on display in Nintendo Tokyo store">
+			<img src="https://image.ibugone.com/jp-2025/IMG20250608184514.webp" alt="Equipment on display in Nintendo Tokyo store" loading="lazy" />
 		</a>
 		<a href="https://image.ibugone.com/jp-2025/IMG20250608185421.webp" title="A trial play of *Mario Kart World* in Nintendo Tokyo store">
 			<img src="https://image.ibugone.com/jp-2025/IMG20250608185421.webp" alt="A trial play of *Mario Kart World* in Nintendo Tokyo store" loading="lazy" />
@@ -1182,7 +1182,7 @@ lib/windows/ooz.pyd
 	</figure>
 	<p>And this concludes our stay in Tokyo.</p>
 	<h2 id="day-5">Day 5: Shinkansen to Kyoto</h2>
-	<p>After getting up and packing up our luggages, we took the metro to Tokyo Station and proceeded with our plan of Kyoto.
+	<p>After getting up and packing up our luggage, we took the metro to Tokyo Station and proceeded with our plan of Kyoto.
 		Since Shinkansen from Tokyo to western Japan has a frequent headway of every 5 minutes, we didn’t have to worry about ticket and seat availability, so tickets were purchased on the spot.</p>
 	<p>Unseen elsewhere, purchasing the Shinkansen tickets required us to produce our metro tickets or Suica cards, presumably because the ticket office is located inside before the metro turnstiles.
 		We purchased tickets for Nozomi 35, one the fastest Shinkansen lines with the least stops, and the tickets were priced at JP¥ 13,970 per person.</p>
@@ -1292,26 +1292,26 @@ lib/windows/ooz.pyd
 		<a href="https://image.ibugone.com/jp-2025/IMG20250611112649.webp" title="A fawn in Nara">
 			<img src="https://image.ibugone.com/jp-2025/IMG20250611112649.webp" alt="A fawn in Nara" loading="lazy" />
 		</a>
-		<figcaption>Nara deers
+		<figcaption>Nara deer
 		</figcaption>
 	</figure>
 	<p>However, as we approached the Nara Park, the situation quickly turned chaotic.
-		The rain had made the ground muddy, and the deers were roaming everywhere, bringing a lot of mud onto the walkways.
-		Tourists were feeding the deers with special deer crackers, which drove the deers even more aggressive.</p>
+		The rain had made the ground muddy, and the deer were roaming everywhere, bringing a lot of mud onto the walkways.
+		Tourists were feeding the deer with special deer crackers, which drove the deer even more aggressive.</p>
 	<figure class="third ">
-		<a href="https://image.ibugone.com/jp-2025/IMG20250611114010.webp" title="Deers and tourists crowded in Nara Park">
-			<img src="https://image.ibugone.com/jp-2025/IMG20250611114010.webp" alt="Deers and tourists crowded in Nara Park" loading="lazy" />
+		<a href="https://image.ibugone.com/jp-2025/IMG20250611114010.webp" title="Deer and tourists crowded in Nara Park">
+			<img src="https://image.ibugone.com/jp-2025/IMG20250611114010.webp" alt="Deer and tourists crowded in Nara Park" loading="lazy" />
 		</a>
-		<a href="https://image.ibugone.com/jp-2025/IMG20250611114126.webp" title="Deers hunting for deer crackers">
-			<img src="https://image.ibugone.com/jp-2025/IMG20250611114126.webp" alt="Deers hunting for deer crackers" loading="lazy" />
+		<a href="https://image.ibugone.com/jp-2025/IMG20250611114126.webp" title="Deer hunting for deer crackers">
+			<img src="https://image.ibugone.com/jp-2025/IMG20250611114126.webp" alt="Deer hunting for deer crackers" loading="lazy" />
 		</a>
 		<a href="https://image.ibugone.com/jp-2025/IMG20250611115930.webp" title="A deer resting on the ground">
 			<img src="https://image.ibugone.com/jp-2025/IMG20250611115930.webp" alt="A deer resting on the ground" loading="lazy" />
 		</a>
-		<figcaption>More deers in Nara Park
+		<figcaption>More deer in Nara Park
 		</figcaption>
 	</figure>
-	<p>As interesting as it was, deers are not fended off from potentially dangerous places like vehicle roads, so here it comes:</p>
+	<p>As interesting as it was, deer are not fended off from potentially dangerous places like vehicle roads, so here it comes:</p>
 	<figure class=""><a href="https://image.ibugone.com/jp-2025/IMG20250611115318.webp" class="image-popup" title="A road sign reading 鹿の飛び出し (Caution: Deer jumping out)
 "><img src="https://image.ibugone.com/jp-2025/IMG20250611115318.webp" alt="A road sign reading 鹿の飛び出し (Caution: Deer jumping out)" loading="lazy" /></a>
 		<figcaption>
@@ -1385,7 +1385,7 @@ lib/windows/ooz.pyd
 		<figcaption>On our way back to Keihan line station
 		</figcaption>
 	</figure>
-	<p>Walking further away, we were slightly surprised to find that the JP¥ 400 ice cream was actually the cheapest we could find, as every other store sold ice creams at at least JP¥ 500,and Taiwan Tapiocas even went up to JP¥ 800.</p>
+	<p>Walking further away, we were slightly surprised to find that the JP¥ 400 ice cream was actually the cheapest we could find, as every other store sold ice creams for at least JP¥ 500, and Taiwan Tapiocas even went up to JP¥ 800.</p>
 	<p>Coming back to Kyoto, we went to (again!) a ramen restaurant for dinner, and took a walk around the city for the evening.
 		For once, I was surprised to find that the driers in a public laundry were out of service.
 		Guess Japanese products aren’t always <em>that</em> reliable after all.</p>
@@ -1430,7 +1430,7 @@ lib/windows/ooz.pyd
 			<img src="https://image.ibugone.com/jp-2025/IMG20250612121057.webp" alt="The steam locomotive, loaded with coal" loading="lazy" />
 		</a>
 	</figure>
-	<p>Further inside the museum is a large exhibition hall, which features a wide range of exhibits, including more cars, station equipments and artifacts, and many railway models.</p>
+	<p>Further inside the museum is a large exhibition hall, which features a wide range of exhibits, including more cars, station equipment and artifacts, and many railway models.</p>
 	<figure class="third ">
 		<a href="https://image.ibugone.com/jp-2025/IMG20250612121201.webp" title="Locomotive depot">
 			<img src="https://image.ibugone.com/jp-2025/IMG20250612121201.webp" alt="Locomotive depot" loading="lazy" />
@@ -1530,7 +1530,7 @@ lib/windows/ooz.pyd
 	</figure>
 	<p>On our way back to the hotel, we got lost in the complex of Kyoto Station while trying to refund an unused metro pass.</p>
 	<p>Because this entire day was planned for Kyoto, we bought a single-day metro pass, thinking it would be useful.
-		However, two of us ended up using it only once and gettings it rejected by the ticket machine at almost everywhere else.
+		However, two of us ended up using it only once and getting it rejected by the ticket machine at almost everywhere else.
 		It was throughout the day that we realized that the metro pass is only valid for Kyoto Municipal Subway (with only two lines!), while there are at least four other metro operators in Kyoto that covers the rest of the city.
 		Obviously, these alternative operators do not accept the metro pass, so we decided to refund the last unused one.
 		What a mess!</p>
@@ -1548,7 +1548,7 @@ lib/windows/ooz.pyd
 			Rural scenery on the way to Osaka
 		</figcaption>
 	</figure>
-	<p>After arriving at Osaka, we located our Airbnb, unloaded our luggages, and headed out for lunch.
+	<p>After arriving at Osaka, we located our Airbnb, unloaded our luggage, and headed out for lunch.
 		Unsurprisingly, there can never be too much ramen again.</p>
 	<figure class=""><a href="https://image.ibugone.com/jp-2025/IMG20250613130406.webp" class="image-popup" title="Needy Ramen Overdose in Osaka
 "><img src="https://image.ibugone.com/jp-2025/IMG20250613130406.webp" alt="*Needy Ramen Overdose* in Osaka" loading="lazy" /></a>
@@ -1777,7 +1777,7 @@ lib/windows/ooz.pyd
 		</figcaption>
 	</figure>
 	<p>Coming out of the China Pavilion, we spent the rest of our visit to Expo on the outside.</p>
-	<p>For exmaple, I almost mistake this statue of <em>Lapras</em> for <em>Chillet</em> in <em>Palworld</em>.
+	<p>For example, I almost mistake this statue of <em>Lapras</em> for <em>Chillet</em> in <em>Palworld</em>.
 		Guess Nintendo didn’t sue them out of nothing.</p>
 	<figure class=""><a href="https://image.ibugone.com/jp-2025/IMG20250614161004.webp" class="image-popup" title="A statue of Lapras
 "><img src="https://image.ibugone.com/jp-2025/IMG20250614161004.webp" alt="A statue of Lapras" loading="lazy" /></a>
@@ -1827,7 +1827,7 @@ lib/windows/ooz.pyd
 		It’s a tax-free store for anyone presenting a passport and a gross purchase of at least JP¥ 5,000, so I happily saved the consumption tax.</p>
 	<h2 id="day-10">Day 10: Return to China</h2>
 	<p>As my friends were returning to Shanghai while I would be returning to Shenzhen on my own, this last day left me on my own with an extra hour.
-		After packing up my luggages and enjoying one last ramen in Osaka, I took a brief walk around the neighborhood.</p>
+		After packing up my luggage and enjoying one last ramen in Osaka, I took a brief walk around the neighborhood.</p>
 	<figure class=""><a href="https://image.ibugone.com/jp-2025/IMG20250615124826.webp" class="image-popup" title="Iconic Dotonbori view
 "><img src="https://image.ibugone.com/jp-2025/IMG20250615124826.webp" alt="Iconic Dotonbori view" loading="lazy" /></a>
 		<figcaption>
@@ -1931,7 +1931,7 @@ lib/windows/ooz.pyd
 		</div>
 	</div>
 	<p>Note that this article happens to reproduce <a href="https://lolicp.com/windows/202309626.html">this blog</a> from lolicp.com, which may be of Chinese readers’ interest.</p>
-	]]></content><author><name>iBug</name></author><category term="windows" /><summary type="html"><![CDATA[I’ve recently re-installed Windows 10 LTSC for both of my computers, and after setting up OneDrive (from Office 365 suite), I noticed that the OneDrive folder in the Explorer sidebar was not expanding when clicked, showing a static gray arrow. This could be a known issue with Windows 10 LTSC, as it doesn’t include OneDrive integration by default, unlike consumer versions.]]></summary></entry><entry><title type="html">Beating $3k SSD with $2k HDD?</title><link href="https://ibug.io/blog/2024/10/ustc-mirrors-zfs-rebuild/" rel="alternate" type="text/html" title="Beating $3k SSD with $2k HDD?" /><published>2024-10-27T00:00:00+00:00</published><updated>2025-07-11T11:18:31+00:00</updated><id>https://ibug.io/blog/2024/10/ustc-mirrors-zfs-rebuild</id><content type="html" xml:base="https://ibug.io/blog/2024/10/ustc-mirrors-zfs-rebuild/"><![CDATA[<p>A.K.A. Practical ZFS application on USTC Mirrors. A writeup of the talk I gave at Nanjing University this August.</p>
+	]]></content><author><name>iBug</name></author><category term="windows" /><summary type="html"><![CDATA[I’ve recently re-installed Windows 10 LTSC for both of my computers, and after setting up OneDrive (from Office 365 suite), I noticed that the OneDrive folder in the Explorer sidebar was not expanding when clicked, showing a static gray arrow. This could be a known issue with Windows 10 LTSC, as it doesn’t include OneDrive integration by default, unlike consumer versions.]]></summary></entry><entry><title type="html">Beating $3k SSD with $2k HDD?</title><link href="https://ibug.io/blog/2024/10/ustc-mirrors-zfs-rebuild/" rel="alternate" type="text/html" title="Beating $3k SSD with $2k HDD?" /><published>2024-10-27T00:00:00+00:00</published><updated>2026-12-31T16:51:55+00:00</updated><id>https://ibug.io/blog/2024/10/ustc-mirrors-zfs-rebuild</id><content type="html" xml:base="https://ibug.io/blog/2024/10/ustc-mirrors-zfs-rebuild/"><![CDATA[<p>A.K.A. Practical ZFS application on USTC Mirrors. A writeup of the talk I gave at Nanjing University this August.</p>
 	<p>Also, a <a href="https://lug.ustc.edu.cn/planet/2024/12/ustc-mirrors-zfs-rebuild/">Chinese version</a> is available if you want.</p>
 	<h2 id="background">Background</h2>
 	<p><a href="https://mirrors.ustc.edu.cn/">USTC Open-Source Software Mirrors</a> is one of the largest public mirror sites in China. In the two months of May and June 2024, we served an average daily egress traffic of some 36&nbsp;TiB, which breaks down as follows:</p>
@@ -2143,7 +2143,7 @@ options zfs <span class="nv">l2arc_noprefetch</span><span class="o">=</span>0
 			ZFS ARC hit rate of two servers
 		</figcaption>
 	</figure>
-	<p>The stablized I/O load is even lower after both servers were rebuilt.</p>
+	<p>The stabilized I/O load is even lower after both servers were rebuilt.</p>
 	<figure class=""><a href="https://image.ibugone.com/grafana/mirrors2-4-disk-io-after-rebuild.png" class="image-popup" title="Sustained disk I/O of two servers after rebuild
 "><img src="https://image.ibugone.com/grafana/mirrors2-4-disk-io-after-rebuild.png" alt="Sustained disk I/O of two servers after rebuild" loading="lazy" /></a>
 		<figcaption>
