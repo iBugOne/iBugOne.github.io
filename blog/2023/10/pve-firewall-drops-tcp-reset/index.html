@@ -22,7 +22,7 @@
 		<meta property="og:description" content="A few days back when I was setting up a new VM to host some extra websites, I noticed an unexpected Nginx error page. As I don’t administer the new websites, I just added reverse proxy rules on the gateway Nginx server, and deferred the actual configuration to whoever is in charge of them.">
 		<meta property="og:image" content="https://ibug.io/image/og.jpg">
 		<meta property="article:published_time" content="2023-10-06T00:00:00+00:00">
-		<meta property="article:modified_time" content="2023-10-06T13:37:51+00:00">
+		<meta property="article:modified_time" content="2026-12-31T17:04:51+00:00">
 		<link rel="canonical" href="https://ibug.io/blog/2023/10/pve-firewall-drops-tcp-reset/">
 		<meta name="google-site-verification" content="5_jn7a-vZslUtLJO-BkY-cPDGgah5JP49RGgeOBmYSk" />
 		<!-- end _includes/seo.html -->
@@ -32,7 +32,7 @@
 			document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
 		</script>
 		<!-- For all browsers -->
-		<link rel="stylesheet" href="/assets/css/main.css?v=25a6203">
+		<link rel="stylesheet" href="/assets/css/main.css?v=f0c1438">
 		<link rel="stylesheet" href="https://static.ibugone.com/fontawesome/6/css/all.min.css" media="none" onload="if(media!='all')media='all'">
 		<link rel="shortcut icon" type="image/png" href="/assets/favicon.png">
 		<meta name="theme-color" content="#EDEDED">
@@ -188,7 +188,7 @@
 					<meta itemprop="headline" content="Debugging Proxmox VE Firewall Dropping TCP Reset Packets">
 					<meta itemprop="description" content="A few days back when I was setting up a new VM to host some extra websites, I noticed an unexpected Nginx error page. As I don’t administer the new websites, I just added reverse proxy rules on the gateway Nginx server, and deferred the actual configuration to whoever is in charge of them.">
 					<meta itemprop="datePublished" content="2023-10-06T00:00:00+00:00">
-					<meta itemprop="dateModified" content="2023-10-06T13:37:51+00:00">
+					<meta itemprop="dateModified" content="2026-12-31T17:04:51+00:00">
 					<div class="page__inner-wrap">
 						<section class="page__content e-content" itemprop="text">
 							<aside class="sidebar__right sticky">
@@ -395,7 +395,7 @@ tcpdump <span class="nt">-ttSni</span> any host 172.31.0.2 and host 172.31.1.11 
 							</div>
 							<p>After verifying this is the intended solution, I added it as a reply to the bug report. At the time of writing this blog post, the bug report is still open, but I’m sure it’s to be resolved soon.</p>
 							<h2 id="conclusion">Conclusion</h2>
-							<p>Debugging Linux networking has always been a pain for its lack of proper tools and its complexity. Most of the times even reading and understanding packet captures requires immense knowledge of the protocols and all the involved components, as well as scrutinizing every single detail available. Sometimes it’s even necessary to think outside the box but fortunately not today.</p>
+							<p>Debugging Linux networking has always been a pain for its lack of proper tools and its complexity. Most of the time even reading and understanding packet captures requires immense knowledge of the protocols and all the involved components, as well as scrutinizing every single detail available. Sometimes it’s even necessary to think outside the box but fortunately not today.</p>
 							<p>Also worth mentioning is that it’s easy to suspect the fault of another piece of software, but detailed investigation is always necessary to actually lay the blame.</p>
 							<p>Just as a late reminder, useful bug reports always require detailed information and solid evidence. Glad I was able to have them at hand this time.</p>
 						</section>
@@ -408,7 +408,7 @@ tcpdump <span class="nt">-ttSni</span> any host 172.31.0.2 and host 172.31.1.11 
 									<a href="/tag/proxmox-ve" class="page__taxonomy-item p-category" rel="tag">proxmox-ve</a>
 								</span>
 							</p>
-							<p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-updated" datetime="2023-10-06">Oct 6, 2023</time></p>
+							<p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-updated" datetime="2026-12-31">Dec 31, 2026</time></p>
 						</footer>
 						<section class="page__share">
 							<h4 class="page__share-title">Share on</h4>
@@ -562,7 +562,7 @@ tcpdump <span class="nt">-ttSni</span> any host 172.31.0.2 and host 172.31.1.11 
 					<p>Except when otherwise noted, content on this site is licensed under the <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0 License</a>.</p>
 					<p><a href="/privacy-policy">Privacy Policy</a> | <a href="/sitemap.xml">Sitemap (XML)</a></p>
 					<p>
-						Site version <a href="/status" class="version-text">G-990</a>
+						Site version <a href="/status" class="version-text">G-991</a>
 					</p>
 				</div>
 			</footer>
