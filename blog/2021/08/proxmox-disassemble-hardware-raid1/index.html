@@ -22,7 +22,7 @@
 		<meta property="og:description" content="Yesterday in a server maintenance period, we decided to tune the storage layout of our Proxmox VE server, which included disassembling a RAID 1 array and adjusting the size of the root filesystem.">
 		<meta property="og:image" content="https://ibug.io/image/og.jpg">
 		<meta property="article:published_time" content="2021-08-15T00:00:00+00:00">
-		<meta property="article:modified_time" content="2022-05-01T15:21:23+00:00">
+		<meta property="article:modified_time" content="2026-12-31T17:00:21+00:00">
 		<link rel="canonical" href="https://ibug.io/blog/2021/08/proxmox-disassemble-hardware-raid1/">
 		<meta name="google-site-verification" content="5_jn7a-vZslUtLJO-BkY-cPDGgah5JP49RGgeOBmYSk" />
 		<!-- end _includes/seo.html -->
@@ -32,7 +32,7 @@
 			document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
 		</script>
 		<!-- For all browsers -->
-		<link rel="stylesheet" href="/assets/css/main.css?v=68f003b">
+		<link rel="stylesheet" href="/assets/css/main.css?v=25a6203">
 		<link rel="stylesheet" href="https://static.ibugone.com/fontawesome/6/css/all.min.css" media="none" onload="if(media!='all')media='all'">
 		<link rel="shortcut icon" type="image/png" href="/assets/favicon.png">
 		<meta name="theme-color" content="#EDEDED">
@@ -188,7 +188,7 @@
 					<meta itemprop="headline" content="Disassembling a hardware RAID 1 array in Proxmox VE">
 					<meta itemprop="description" content="Yesterday in a server maintenance period, we decided to tune the storage layout of our Proxmox VE server, which included disassembling a RAID 1 array and adjusting the size of the root filesystem.">
 					<meta itemprop="datePublished" content="2021-08-15T00:00:00+00:00">
-					<meta itemprop="dateModified" content="2022-05-01T15:21:23+00:00">
+					<meta itemprop="dateModified" content="2026-12-31T17:00:21+00:00">
 					<div class="page__inner-wrap">
 						<section class="page__content e-content" itemprop="text">
 							<aside class="sidebar__right sticky">
@@ -214,7 +214,7 @@
 							<p>Proxmox VE uses a kind of “standard” partition layout, with the first 512&nbsp;MB of the primary disk allocated for the EFI System Partition (ESP), and the rest forming an LVM physical volume (PV), which then becomes a volume group (VG) named <code class="language-plaintext highlighter-rouge">pve</code>. In the <code class="language-plaintext highlighter-rouge">pve</code> VG, a fifth of total available space is allocated to the root filesystem for the Proxmox VE system, and the rest goes to a thin pool named <code class="language-plaintext highlighter-rouge">data</code>.</p>
 							<p>The initial disk layout on our server is like this:</p>
 							<p><img src="/image/proxmox-raid1/initial-fdisk.png" alt="Initial disk layout" /></p>
-							<p>The system is booted with UEFI, so the first partition can be safely ignored. The second partition is the ESP and contains no critical data, as it can be rebuilt when needed. The only thing left for backup is the rootfs since we haven’t made use of the <code class="language-plaintext highlighter-rouge">data</code> volume. A good news is that the rootfs only has less then 3.5&nbsp;GB of content (we have separate storages for the system and our virtual machines), so backing up is as easy as allocating a 4&nbsp;GB volume on our data storage and copying the whole rootfs over with <a href="https://www.samba.org/rsync/">Rsync</a>:</p>
+							<p>The system is booted with UEFI, so the first partition can be safely ignored. The second partition is the ESP and contains no critical data, as it can be rebuilt when needed. The only thing left for backup is the rootfs since we haven’t made use of the <code class="language-plaintext highlighter-rouge">data</code> volume. The good news is that the rootfs only has less than 3.5&nbsp;GB of content (we have separate storages for the system and our virtual machines), so backing up is as easy as allocating a 4&nbsp;GB volume on our data storage and copying the whole rootfs over with <a href="https://www.samba.org/rsync/">Rsync</a>:</p>
 							<div class="language-shell highlighter-rouge">
 								<div class="highlight">
 									<pre class="highlight"><code>rsync <span class="nt">-aHAXx</span> / /mnt/backup/
@@ -293,7 +293,7 @@ vgextend pve /dev/sdb2
 								</div>
 							</div>
 							<h2 id="fix-grub">Fixing up GRUB</h2>
-							<p>To ensure the system can boot up normally, GRUB should be updated. This needs to be done in chroot inside the original system environment. A bunch of mounts must be setup for GRUB reinstallation to work.</p>
+							<p>To ensure the system can boot up normally, GRUB should be updated. This needs to be done in chroot inside the original system environment. A bunch of mounts must be set up for GRUB reinstallation to work.</p>
 							<div class="language-shell highlighter-rouge">
 								<div class="highlight">
 									<pre class="highlight"><code>mount /dev/pve/root /srv
@@ -336,7 +336,7 @@ mount <span class="nt">-t</span> sysfs _ /sys
 									<a href="/tag/server" class="page__taxonomy-item p-category" rel="tag">server</a>
 								</span>
 							</p>
-							<p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-updated" datetime="2022-05-01">May 1, 2022</time></p>
+							<p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-updated" datetime="2026-12-31">Dec 31, 2026</time></p>
 						</footer>
 						<section class="page__share">
 							<h4 class="page__share-title">Share on</h4>
@@ -492,7 +492,7 @@ mount <span class="nt">-t</span> sysfs _ /sys
 					<p>Except when otherwise noted, content on this site is licensed under the <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0 License</a>.</p>
 					<p><a href="/privacy-policy">Privacy Policy</a> | <a href="/sitemap.xml">Sitemap (XML)</a></p>
 					<p>
-						Site version <a href="/status" class="version-text">G-989</a>
+						Site version <a href="/status" class="version-text">G-990</a>
 					</p>
 				</div>
 			</footer>

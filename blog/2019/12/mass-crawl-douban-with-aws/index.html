@@ -22,7 +22,7 @@
 		<meta property="og:description" content="The 3rd-and-last experiment of course Web Information Processing and Application required us to create a recommendation engine, and “predict” the rating (1-5 stars) for 4M user-item pairs based on the training data of 9M user-item pairs and a social network.">
 		<meta property="og:image" content="https://ibug.io/image/og.jpg">
 		<meta property="article:published_time" content="2019-12-28T00:00:00+00:00">
-		<meta property="article:modified_time" content="2022-04-30T19:59:16+00:00">
+		<meta property="article:modified_time" content="2026-12-31T17:00:21+00:00">
 		<link rel="canonical" href="https://ibug.io/blog/2019/12/mass-crawl-douban-with-aws/">
 		<meta name="google-site-verification" content="5_jn7a-vZslUtLJO-BkY-cPDGgah5JP49RGgeOBmYSk" />
 		<!-- end _includes/seo.html -->
@@ -32,7 +32,7 @@
 			document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
 		</script>
 		<!-- For all browsers -->
-		<link rel="stylesheet" href="/assets/css/main.css?v=68f003b">
+		<link rel="stylesheet" href="/assets/css/main.css?v=25a6203">
 		<link rel="stylesheet" href="https://static.ibugone.com/fontawesome/6/css/all.min.css" media="none" onload="if(media!='all')media='all'">
 		<link rel="shortcut icon" type="image/png" href="/assets/favicon.png">
 		<meta name="theme-color" content="#EDEDED">
@@ -191,7 +191,7 @@
 					<meta itemprop="headline" content="High-performance mass web crawling on AWS">
 					<meta itemprop="description" content="The 3rd-and-last experiment of course Web Information Processing and Application required us to create a recommendation engine, and “predict” the rating (1-5 stars) for 4M user-item pairs based on the training data of 9M user-item pairs and a social network.">
 					<meta itemprop="datePublished" content="2019-12-28T00:00:00+00:00">
-					<meta itemprop="dateModified" content="2022-04-30T19:59:16+00:00">
+					<meta itemprop="dateModified" content="2026-12-31T17:00:21+00:00">
 					<div class="page__inner-wrap">
 						<section class="page__content e-content" itemprop="text">
 							<aside class="sidebar__right sticky">
@@ -246,7 +246,7 @@
 							<h2 id="part-2">Part 2: Expansion onto AWS, distributed crawling with centralized management</h2>
 							<p>The high duplication rate of results from the first few runs on ScrapingHub was alarming: I knew that I wouldn’t make any real success if I didn’t build a centralized job dispatcher and data collector, so the first thing before moving onto AWS is to create a control center.</p>
 							<h3 id="central-management">The central manager server</h3>
-							<p>I picked my favorite quickstarter framework Flask, implemented three simple interfaces <code class="language-plaintext highlighter-rouge">get job</code>, <code class="language-plaintext highlighter-rouge">update job</code> and <code class="language-plaintext highlighter-rouge">add result</code>. To make things absolutely simple yet reliable, I picked SQLite as database backend because it’s easy to setup and query (<code class="language-plaintext highlighter-rouge">sqlite3</code> CLI is ready for use). I designed a “job pool” with push-pop architecture, where each job record is a to-be-crawled URL, and is deleted from the pool once it’s requested. The spider then crawls the page, send results back to the control center, as well as the “Next Page” link in the page back into the job pool if there is one. It didn’t even take a lot of effort to work this out (<a href="https://github.com/iBug/douban-spider/blob/5da2c80/server.py">code</a>). The initial content in the “job pool” is Page 1 of all 20000 users, imported from experiment materials manually. A user is considered “done” if one of the pages in the chain doesn’t contain a “Next Page” link, meaning that the last page for this user has been reached.</p>
+							<p>I picked my favorite quickstarter framework Flask, implemented three simple interfaces <code class="language-plaintext highlighter-rouge">get job</code>, <code class="language-plaintext highlighter-rouge">update job</code> and <code class="language-plaintext highlighter-rouge">add result</code>. To make things absolutely simple yet reliable, I picked SQLite as database backend because it’s easy to set up and query (<code class="language-plaintext highlighter-rouge">sqlite3</code> CLI is ready for use). I designed a “job pool” with push-pop architecture, where each job record is a to-be-crawled URL, and is deleted from the pool once it’s requested. The spider then crawls the page, sends results back to the control center, as well as the “Next Page” link in the page back into the job pool if there is one. It didn’t even take a lot of effort to work this out (<a href="https://github.com/iBug/douban-spider/blob/5da2c80/server.py">code</a>). The initial content in the “job pool” is Page 1 of all 20000 users, imported from experiment materials manually. A user is considered “done” if one of the pages in the chain doesn’t contain a “Next Page” link, meaning that the last page for this user has been reached.</p>
 							<p>Deployment is just as easy. I wrapped the server up in a Docker container, put it on my primary server on Amazon Lightsail (2&nbsp;GB instance, has some other stuff running already), configured Nginx and added a DNS record on Cloudflare. Then I started the spider on my workstation and send a few initial requests, to test if everything proceeds as expected. After cleaning a few obvious bugs out of the code base, I started configuring a spider client.</p>
 							<h3 id="distributed-crawlers">Distributed crawler clients</h3>
 							<p>Because I planned to spawn a large amount of clients, I want to lower their cost (I have only $100 credits and can’t spend overbudget), so I started off with t3.nano instances as they offered twice the CPU power and slightly less expense over the previous-generation t2.nano. Configuring the environment wasn’t any difficult, as all that was needed was a deploy key and dependency packages. The former can be generated locally and have the public part uploaded to GitHub before copying the private part onto the spider server, and the latter is as easy as running <code class="language-plaintext highlighter-rouge">pip install</code>.</p>
@@ -421,7 +421,7 @@
 									<a href="/category/story" class="page__taxonomy-item p-category" rel="tag">story</a>
 								</span>
 							</p>
-							<p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-updated" datetime="2022-04-30">Apr 30, 2022</time></p>
+							<p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-updated" datetime="2026-12-31">Dec 31, 2026</time></p>
 						</footer>
 						<section class="page__share">
 							<h4 class="page__share-title">Share on</h4>
@@ -578,7 +578,7 @@
 					<p>Except when otherwise noted, content on this site is licensed under the <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0 License</a>.</p>
 					<p><a href="/privacy-policy">Privacy Policy</a> | <a href="/sitemap.xml">Sitemap (XML)</a></p>
 					<p>
-						Site version <a href="/status" class="version-text">G-989</a>
+						Site version <a href="/status" class="version-text">G-990</a>
 					</p>
 				</div>
 			</footer>
